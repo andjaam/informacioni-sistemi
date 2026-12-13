@@ -3,7 +3,6 @@
 \subsubsection{Osnovne informacije}
 
 \begin{itemize}
-    \item \textbf{Oznaka:} SU 3
     \item \textbf{Naziv:} Deaktivacija vozila
     \item \textbf{Primarni akter:} Zaposleni
     \item \textbf{Cilj:} Omogućiti zaposlenom da deaktivira vozilo koje više nije predviđeno za iznajmljivanje.
@@ -27,7 +26,7 @@
     \item Sistem prikazuje podatke o izabranom vozilu i traži potvrdu deaktivacije.
     \item Zaposleni potvrđuje deaktivaciju.
     \item Sistem proverava da li je vozilo trenutno iznajmljeno.
-    \item Sistem menja status vozila u \texttt{NEDOSTUPAN}.
+    \item Sistem menja status vozila u \texttt{DEAKTIVIRANO}.
     \item Sistem čuva izmenjeni status vozila.
     \item Sistem prikazuje poruku o uspešno izvršenoj deaktivaciji.
 \end{enumerate}
@@ -41,14 +40,14 @@
     \item \textbf{A2 - Zaposleni odustaje od deaktivacije:}
     Ukoliko zaposleni odustane od deaktivacije, sistem prekida postupak i ne menja status vozila.
 
-    \item \textbf{A4 - Vozilo je već deaktivirano:}
-    Ukoliko vozilo već ima status \texttt{NEDOSTUPAN}, sistem obaveštava zaposlenog da je vozilo već deaktivirano i ne vrši dodatne izmene.
+    \item \textbf{A3 - Vozilo je već deaktivirano:}
+    Ukoliko vozilo već ima status \texttt{DEAKTIVIRANO}, sistem obaveštava zaposlenog da je vozilo već deaktivirano i ne vrši dodatne izmene.
 \end{itemize}
 
 \subsubsection{Postuslovi}
 
 \begin{itemize}
-    \item Status vozila je promenjen u \texttt{NEDOSTUPAN}.
+    \item Status vozila je promenjen u \texttt{DEAKTIVIRANO}.
     \item Vozilo više nije dostupno za nove rezervacije i iznajmljivanja.
     \item Podaci o vozilu i njegova prethodna istorija iznajmljivanja ostaju sačuvani u sistemu.
 \end{itemize}

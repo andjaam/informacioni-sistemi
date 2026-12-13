@@ -1,7 +1,7 @@
 % =====================================================================
 % Slučajevi upotrebe: Preuzimanje vozila, Vraćanje vozila, Popravka vozila
 % Uključuje se u poglavlja/slucajevi_upotrebe.tex:
-%     \input{poglavlja/slucajevi_upotrebe/slucajevi_upotrebe_zaposleni}
+%     \input{poglavlja/slucajevi_upotrebe_zaposleni.tex}
 % Potrebni paketi u main.tex: graphicx, float, enumitem, rotating
 % Putanje slika su date u odnosu na main.tex (folder dokumentacija/).
 % =====================================================================
@@ -24,7 +24,7 @@ agencije, koji procenjuje oštećenja i popravlja vozila.
 Rezervacija uživo nije izdvojena kao poseban slučaj upotrebe. Kupac u svakom
 slučaju mora lično da dođe po vozilo, pa je jedina razlika u tome da li
 rezervacija već postoji (online) ili se pravi na šalteru. Zato je rezervacija
-na šalteru opisana kao podtok S2 slučaja upotrebe \textit{Preuzimanje vozila}.
+na šalteru opisana kao podtok S2 slučaja upotrebe \enquote{Preuzimanje vozila}.
 Plaćanje se vrši pri preuzimanju vozila.
 
 \begin{figure}[H]
@@ -34,39 +34,27 @@ Plaćanje se vrši pri preuzimanju vozila.
     \label{fig:su-zaposleni}
 \end{figure}
 
-% =====================================================================
-\subsection{SU Z1: Preuzimanje vozila}
-% =====================================================================
+\subsection{Preuzimanje vozila}
 
-\subsubsection*{Kratak opis}
-Kupac dolazi u poslovnicu da preuzme vozilo. Ako ima rezervaciju, zaposleni
-je pronalazi; ako je nema, rezervacija se pravi na licu mesta. Zaposleni
-proverava dokumenta, sistem generiše ugovor, kupac plaća i potpisuje ugovor,
-zatim zajedno pregledaju vozilo i kupac dobija ključeve. Rezervacija time
-prelazi u aktivan najam.
+\subsubsection{Osnovne informacije}
 
-\subsubsection*{Akteri}
 \begin{itemize}
-    \item \textbf{Kupac} (primarni) -- dolazi u poslovnicu, predaje dokumenta, plaća, potpisuje ugovor i zapisnik.
-    \item \textbf{Zaposleni} -- radnik na šalteru koji vodi postupak i unosi podatke u sistem.
+    \item \textbf{Naziv:} Preuzimanje vozila
+    \item \textbf{Primarni akter:} Kupac (dolazi u poslovnicu, predaje dokumenta, plaća, potpisuje ugovor i zapisnik)
+    \item \textbf{Ostali akteri:} Zaposleni (radnik na šalteru koji vodi postupak i unosi podatke u sistem)
+    \item \textbf{Cilj:} Omogućiti kupcu da u poslovnici preuzme vozilo, uz potpisan ugovor, evidentiranu uplatu i zapisnik o stanju vozila.
+    \item \textbf{Kratak opis:} Kupac dolazi u poslovnicu da preuzme vozilo. Ako ima rezervaciju, zaposleni je pronalazi; ako je nema, rezervacija se pravi na licu mesta. Zaposleni proverava dokumenta, sistem generiše ugovor, kupac plaća i potpisuje ugovor, zatim zajedno pregledaju vozilo i kupac dobija ključeve. Rezervacija time prelazi u aktivan najam.
 \end{itemize}
 
-\subsubsection*{Preduslovi}
+\subsubsection{Preduslovi}
+
 \begin{itemize}
     \item Zaposleni je prijavljen na sistem.
     \item Kupac se lično nalazi u poslovnici i ima ličnu kartu i vozačku dozvolu.
 \end{itemize}
 
-\subsubsection*{Postuslovi}
-\begin{itemize}
-    \item Najam ima status \texttt{AKTIVAN}, zabeleženo je vreme početka i rok vraćanja.
-    \item Ugovor o najmu i zapisnik o stanju vozila su potpisani i sačuvani u sistemu.
-    \item Uplata je evidentirana i izdat je račun.
-    \item Vozilo ima status \texttt{IZNAJMLJENO}.
-    \item Ako postupak nije uspešno završen, rezervacija je otkazana ili ostaje nepromenjena.
-\end{itemize}
+\subsubsection{Osnovni tok događaja}
 
-\subsubsection*{Osnovni tok}
 \begin{enumerate}
     \item Kupac dolazi na šalter i predaje zaposlenom ličnu kartu i vozačku dozvolu.
     \item Zaposleni unosi broj lične karte u sistem.
@@ -92,15 +80,16 @@ prelazi u aktivan najam.
     \item Kupac preuzima vozilo i napušta poslovnicu. Slučaj upotrebe se završava.
 \end{enumerate}
 
-\subsubsection*{Podtokovi}
-\begin{description}[style=nextline]
-    \item[S1: Kupac ima rezervaciju] (pokreće se u koraku 4)
+\subsubsection{Podtokovi}
+
+\begin{itemize}
+    \item \textbf{S1 - Kupac ima rezervaciju:} (pokreće se u koraku 4)
     \begin{enumerate}[label=S1.\arabic*]
         \item Sistem prikazuje podatke rezervacije: vozilo, period i cenu.
     \end{enumerate}
     Nastavlja se korakom 5 osnovnog toka.
 
-    \item[S2: Kupac nema rezervaciju (rezervacija na šalteru)] (pokreće se u koraku 4)
+    \item \textbf{S2 - Kupac nema rezervaciju (rezervacija na šalteru):} (pokreće se u koraku 4)
     \begin{enumerate}[label=S2.\arabic*]
         \item Kupac navodi zaposlenom željeni period i tip vozila.
         \item Zaposleni unosi period i kriterijume pretrage (kategorija, menjač, broj sedišta).
@@ -110,25 +99,26 @@ prelazi u aktivan najam.
         \item Sistem kreira zapis o kupcu (ako je nov) i rezervaciju sa statusom \texttt{REZERVISANO}.
     \end{enumerate}
     Nastavlja se korakom 5 osnovnog toka.
-\end{description}
+\end{itemize}
 
-\subsubsection*{Alternativni tokovi}
-\begin{description}[style=nextline]
-    \item[A1: Dokumenta nisu važeća] \textit{Nastaje u koraku 6 ili 7.}
+\subsubsection{Alternativni tokovi}
+
+\begin{itemize}
+    \item \textbf{A1 - Dokumenta nisu važeća:} \textit{Nastaje u koraku 6 ili 7.}
     \begin{enumerate}[label=A1.\arabic*]
         \item Zaposleni objašnjava kupcu razlog (istekla ili neodgovarajuća vozačka dozvola, dokument ne pripada kupcu) i vraća mu dokumenta.
-        \item Zaposleni otkazuje rezervaciju sa razlogom „Nevažeća dokumenta“, a sistem joj postavlja status \texttt{OTKAZANO}.
+        \item Zaposleni otkazuje rezervaciju sa razlogom \enquote{Nevažeća dokumenta}, a sistem joj postavlja status \texttt{OTKAZANO}.
     \end{enumerate}
     \textit{Slučaj upotrebe se završava.}
 
-    \item[A2: Nema dostupnih vozila] \textit{Nastaje u koraku S2.3.}
+    \item \textbf{A2 - Nema dostupnih vozila:} \textit{Nastaje u koraku S2.3.}
     \begin{enumerate}[label=A2.\arabic*]
         \item Sistem obaveštava zaposlenog da u traženom periodu nema slobodnih vozila.
         \item Zaposleni predlaže kupcu drugi period ili drugu kategoriju vozila.
     \end{enumerate}
     \textit{Ako kupac prihvati predlog, nastavlja se korakom S2.1. U suprotnom se slučaj upotrebe završava bez promena.}
 
-    \item[A3: Rezervisano vozilo nije spremno] \textit{Nastaje u koraku S1.1.}
+    \item \textbf{A3 - Rezervisano vozilo nije spremno:} \textit{Nastaje u koraku S1.1.}
     \begin{enumerate}[label=A3.\arabic*]
         \item Sistem upozorava da rezervisano vozilo ima status \texttt{NEISPRAVNO}.
         \item Zaposleni nudi kupcu zamensko vozilo iste ili više kategorije po istoj ceni.
@@ -136,22 +126,33 @@ prelazi u aktivan najam.
     \end{enumerate}
     \textit{Nastavlja se korakom 5. Ako kupac ne prihvati, rezervacija se otkazuje bez troškova za kupca i slučaj upotrebe se završava.}
 
-    \item[A4: Plaćanje nije uspelo] \textit{Nastaje u koraku 11.}
+    \item \textbf{A4 - Plaćanje nije uspelo:} \textit{Nastaje u koraku 11.}
     \begin{enumerate}[label=A4.\arabic*]
         \item POS terminal odbija karticu, a zaposleni obaveštava kupca.
         \item Kupac plaća drugom karticom ili gotovinom.
     \end{enumerate}
-    \textit{Nastavlja se korakom 10. Ako kupac ne može da plati, primenjuje se korak A1.2 sa razlogom „Neuspelo plaćanje“ i slučaj upotrebe se završava.}
+    \textit{Nastavlja se korakom 10. Ako kupac ne može da plati, primenjuje se korak A1.2 sa razlogom \enquote{Neuspelo plaćanje} i slučaj upotrebe se završava.}
 
-    \item[A5: Kupac uočava oštećenje koje nije u zapisniku] \textit{Nastaje u koraku 19.}
+    \item \textbf{A5 - Kupac uočava oštećenje koje nije u zapisniku:} \textit{Nastaje u koraku 19.}
     \begin{enumerate}[label=A5.\arabic*]
         \item Kupac ukazuje zaposlenom na oštećenje.
         \item Zaposleni proverava oštećenje i dopunjuje zapisnik.
     \end{enumerate}
     \textit{Nastavlja se korakom 18 (ponovno štampanje zapisnika).}
-\end{description}
+\end{itemize}
 
-\subsubsection*{Specijalni zahtevi}
+\subsubsection{Postuslovi}
+
+\begin{itemize}
+    \item Najam ima status \texttt{AKTIVAN}, zabeleženo je vreme početka i rok vraćanja.
+    \item Ugovor o najmu i zapisnik o stanju vozila su potpisani i sačuvani u sistemu.
+    \item Uplata je evidentirana i izdat je račun.
+    \item Vozilo ima status \texttt{IZNAJMLJENO}.
+    \item Ako postupak nije uspešno završen, rezervacija je otkazana ili ostaje nepromenjena.
+\end{itemize}
+
+\subsubsection{Specijalni zahtevi}
+
 \begin{itemize}
     \item Vozilo se ne sme izdati bez potpisanog ugovora, evidentirane uplate i potpisanog zapisnika o stanju vozila.
     \item Pre izdavanja zaposleni mora proveriti da je vozilo očišćeno i natočeno, odnosno da ima status \texttt{DOSTUPNO}.
@@ -159,10 +160,11 @@ prelazi u aktivan najam.
     \item Ako se kupac ne pojavi u roku od 2 sata od početka rezervacije, sistem automatski otkazuje rezervaciju.
 \end{itemize}
 
-\subsubsection*{Dodatne informacije}
+\subsubsection{Dodatne informacije}
+
 \begin{itemize}
-    \item \textbf{Forma „Izdavanje vozila“} sadrži: broj lične karte (polje za pretragu), podatke o kupcu, podatke o rezervaciji (vozilo, period, cena), broj i datum važenja vozačke dozvole, način plaćanja i dugme za potvrdu primopredaje.
-    \item \textbf{Ugovor o najmu} sadrži: podatke o kupcu i vozilu, period i mesto preuzimanja i vraćanja, ukupnu cenu, pravilo o gorivu („pun–pun“), tarifu penala za kašnjenje i potpise obe strane.
+    \item \textbf{Forma \enquote{Izdavanje vozila}} sadrži: broj lične karte (polje za pretragu), podatke o kupcu, podatke o rezervaciji (vozilo, period, cena), broj i datum važenja vozačke dozvole, način plaćanja i dugme za potvrdu primopredaje.
+    \item \textbf{Ugovor o najmu} sadrži: podatke o kupcu i vozilu, period i mesto preuzimanja i vraćanja, ukupnu cenu, pravilo o gorivu (\enquote{pun–pun}), tarifu penala za kašnjenje i potpise obe strane.
     \item \textbf{Zapisnik o stanju vozila} sadrži: datum i vreme, kilometražu, nivo goriva, skicu vozila sa označenim oštećenjima, spisak opreme (rezervni točak, prva pomoć, trougao) i potpise.
     \item Ulogu zaposlenog može obavljati bilo koji radnik na šalteru; posebna ovlašćenja nisu potrebna.
 \end{itemize}
@@ -183,45 +185,33 @@ prelazi u aktivan najam.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{dijagrami/UML/sekvenca_preuzimanje_vozila.png}
+    \includegraphics[width=\textwidth]{dijagrami/dijagrami sekvence/sekvenca_preuzimanje_vozila.png}
     \caption{Dijagram sekvence: preuzimanje vozila (podtok S1, kupac ima rezervaciju)}
     \label{fig:sekvenca-preuzimanje}
 \end{figure}
 
-% =====================================================================
-\subsection{SU Z2: Vraćanje vozila}
-% =====================================================================
+\subsection{Vraćanje vozila}
 
-\subsubsection*{Kratak opis}
-Kupac vraća vozilo u poslovnicu. Zaposleni i kupac zajedno pregledaju vozilo i
-upoređuju njegovo stanje sa zapisnikom sa preuzimanja. Sistem obračunava
-dodatne troškove (kašnjenje, gorivo, kilometraža, šteta), kupac ih plaća i
-najam se zatvara. Ako se uoči novo oštećenje, mehaničar ga procenjuje i
-otvara se nalog za popravku.
+\subsubsection{Osnovne informacije}
 
-\subsubsection*{Akteri}
 \begin{itemize}
-    \item \textbf{Kupac} (primarni) -- vraća vozilo, ključeve i ugovor, plaća dodatne troškove i potpisuje zapisnik.
-    \item \textbf{Zaposleni} -- prima vozilo, pregleda ga sa kupcem i zatvara najam.
-    \item \textbf{Mehaničar} -- učestvuje samo kada se uoči novo oštećenje: pregleda ga i procenjuje trošak popravke.
+    \item \textbf{Naziv:} Vraćanje vozila
+    \item \textbf{Primarni akter:} Kupac (vraća vozilo, ključeve i ugovor, plaća dodatne troškove i potpisuje zapisnik)
+    \item \textbf{Ostali akteri:} Zaposleni (prima vozilo, pregleda ga sa kupcem i zatvara najam), mehaničar (učestvuje samo kada se uoči novo oštećenje: pregleda ga i procenjuje trošak popravke)
+    \item \textbf{Cilj:} Omogućiti kupcu da vrati vozilo, a agenciji da proveri stanje vozila, naplati dodatne troškove i zatvori najam.
+    \item \textbf{Kratak opis:} Kupac vraća vozilo u poslovnicu. Zaposleni i kupac zajedno pregledaju vozilo i upoređuju njegovo stanje sa zapisnikom sa preuzimanja. Sistem obračunava dodatne troškove (kašnjenje, gorivo, kilometraža, šteta), kupac ih plaća i najam se zatvara. Ako se uoči novo oštećenje, mehaničar ga procenjuje i otvara se nalog za popravku.
 \end{itemize}
 
-\subsubsection*{Preduslovi}
+\subsubsection{Preduslovi}
+
 \begin{itemize}
     \item Zaposleni je prijavljen na sistem.
     \item Postoji najam sa statusom \texttt{AKTIVAN} ili \texttt{KASNI}.
     \item Kupac je dovezao vozilo u poslovnicu.
 \end{itemize}
 
-\subsubsection*{Postuslovi}
-\begin{itemize}
-    \item Najam ima status \texttt{ZAVRŠEN}, a zabeleženo je stvarno vreme vraćanja.
-    \item Zapisnik o vraćanju je potpisan i sačuvan.
-    \item Dodatni troškovi su obračunati i naplaćeni ili evidentirani kao dug kupca.
-    \item Vozilo ima status \texttt{DOSTUPNO}, odnosno \texttt{NEISPRAVNO} ako je otvoren nalog za popravku.
-\end{itemize}
+\subsubsection{Osnovni tok događaja}
 
-\subsubsection*{Osnovni tok}
 \begin{enumerate}
     \item Kupac dolazi u poslovnicu i predaje zaposlenom ključeve, saobraćajnu dozvolu i svoj primerak ugovora.
     \item Zaposleni unosi broj ugovora u sistem.
@@ -239,50 +229,62 @@ otvara se nalog za popravku.
     \item Sistem menja status najma u \texttt{ZAVRŠEN}, a vozilu u \texttt{DOSTUPNO}. Slučaj upotrebe se završava.
 \end{enumerate}
 
-\subsubsection*{Alternativni tokovi}
-\begin{description}[style=nextline]
-    \item[A1: Vozilo je vraćeno posle roka] \textit{Nastaje u koraku 5.}
+\subsubsection{Alternativni tokovi}
+
+\begin{itemize}
+    \item \textbf{A1 - Vozilo je vraćeno posle roka:} \textit{Nastaje u koraku 5.}
     \begin{enumerate}[label=A1.\arabic*]
         \item Sistem računa trajanje kašnjenja umanjeno za toleranciju.
         \item Sistem obračunava penal prema tarifi i prikazuje ga zaposlenom.
     \end{enumerate}
     \textit{Nastavlja se korakom 6; penal ulazi u obračun u koraku 8.}
 
-    \item[A2: Uočeno je novo oštećenje] \textit{Nastaje u koraku 6.}
+    \item \textbf{A2 - Uočeno je novo oštećenje:} \textit{Nastaje u koraku 6.}
     \begin{enumerate}[label=A2.\arabic*]
         \item Zaposleni poziva mehaničara iz radionice.
         \item Mehaničar pregleda i fotografiše oštećenje i u sistem unosi opis i procenu troška popravke.
         \item Sistem otvara nalog za popravku (status \texttt{OTVOREN}) i vozilu postavlja status \texttt{NEISPRAVNO}.
     \end{enumerate}
-    \textit{Nastavlja se korakom 7. Oštećenje se upisuje u zapisnik o vraćanju koji kupac potpisuje u koraku 12, a u koraku 14 vozilo zadržava status \texttt{NEISPRAVNO}. Popravka se dalje vodi kroz SU Z3.}
+    \textit{Nastavlja se korakom 7. Oštećenje se upisuje u zapisnik o vraćanju koji kupac potpisuje u koraku 12, a u koraku 14 vozilo zadržava status \texttt{NEISPRAVNO}. Popravka se dalje vodi kroz slučaj upotrebe \enquote{Popravka vozila}.}
 
-    \item[A3: Nema dodatnih troškova] \textit{Nastaje u koraku 8.}
+    \item \textbf{A3 - Nema dodatnih troškova:} \textit{Nastaje u koraku 8.}
     \begin{enumerate}[label=A3.\arabic*]
         \item Sistem prikazuje da je iznos dodatnih troškova nula.
     \end{enumerate}
     \textit{Preskaču se koraci 9--11 i nastavlja se korakom 12.}
 
-    \item[A4: Kupac osporava troškove ili ne može da plati] \textit{Nastaje u koraku 9 ili 10.}
+    \item \textbf{A4 - Kupac osporava troškove ili ne može da plati:} \textit{Nastaje u koraku 9 ili 10.}
     \begin{enumerate}[label=A4.\arabic*]
         \item Zaposleni pokazuje kupcu zapisnik i fotografije sa preuzimanja.
         \item Ako kupac i dalje ne plaća, zaposleni evidentira neizmireni iznos kao dug, uz napomenu o razlogu.
         \item Sistem blokira nove rezervacije kupca dok se dug ne izmiri.
     \end{enumerate}
     \textit{Nastavlja se korakom 12.}
-\end{description}
+\end{itemize}
 
-\subsubsection*{Specijalni zahtevi}
+\subsubsection{Postuslovi}
+
+\begin{itemize}
+    \item Najam ima status \texttt{ZAVRŠEN}, a zabeleženo je stvarno vreme vraćanja.
+    \item Zapisnik o vraćanju je potpisan i sačuvan.
+    \item Dodatni troškovi su obračunati i naplaćeni ili evidentirani kao dug kupca.
+    \item Vozilo ima status \texttt{DOSTUPNO}, odnosno \texttt{NEISPRAVNO} ako je otvoren nalog za popravku.
+\end{itemize}
+
+\subsubsection{Specijalni zahtevi}
+
 \begin{itemize}
     \item Najam se ne može zatvoriti bez potpisanog zapisnika o vraćanju.
     \item Vozilo sa novim oštećenjem ne sme dobiti status \texttt{DOSTUPNO} dok ga mehaničar ne pregleda i popravi.
     \item Pre zatvaranja najma zaposleni mora proveriti da u vozilu nisu ostale lične stvari kupca.
 \end{itemize}
 
-\subsubsection*{Dodatne informacije}
+\subsubsection{Dodatne informacije}
+
 \begin{itemize}
     \item \textbf{Tarifa penala}: kašnjenje do 59 minuta se ne naplaćuje; svaki započeti sat preko toga naplaćuje se 15\% dnevne cene; kašnjenje duže od 4 sata naplaćuje se kao dodatni dan.
     \item Kada istekne rok vraćanja, sistem automatski menja status najma u \texttt{KASNI} i obaveštava zaposlenog, koji telefonom kontaktira kupca (videti BPMN dijagram).
-    \item \textbf{Forma „Vraćanje vozila“} sadrži: broj ugovora, prikaz zapisnika sa preuzimanja, polja za vreme vraćanja, kilometražu, gorivo i oštećenja, obračun troškova i način plaćanja.
+    \item \textbf{Forma \enquote{Vraćanje vozila}} sadrži: broj ugovora, prikaz zapisnika sa preuzimanja, polja za vreme vraćanja, kilometražu, gorivo i oštećenja, obračun troškova i način plaćanja.
     \item \textbf{Zapisnik o vraćanju} ima isti oblik kao zapisnik o preuzimanju, uz listu novih oštećenja i obračun dodatnih troškova.
 \end{itemize}
 
@@ -293,36 +295,27 @@ otvara se nalog za popravku.
     \label{fig:akt-vracanje}
 \end{figure}
 
-% =====================================================================
-\subsection{SU Z3: Popravka vozila}
-% =====================================================================
+\subsection{Popravka vozila}
 
-\subsubsection*{Kratak opis}
-Mehaničar preuzima otvoreni nalog za popravku, pregleda vozilo i procenjuje
-troškove. Zaposleni odobrava popravku, po potrebi poručuje delove i
-obaveštava kupce čije su rezervacije pogođene. Po završetku popravke
-mehaničar vraća vozilo, a ono ponovo postaje dostupno.
+\subsubsection{Osnovne informacije}
 
-\subsubsection*{Akteri}
 \begin{itemize}
-    \item \textbf{Mehaničar} (primarni) -- dijagnostikuje kvar, izvodi popravku i evidentira radove.
-    \item \textbf{Zaposleni} -- predaje i prima vozilo, odobrava troškove, poručuje delove i obaveštava kupce.
+    \item \textbf{Naziv:} Popravka vozila
+    \item \textbf{Primarni akter:} Mehaničar (dijagnostikuje kvar, izvodi popravku i evidentira radove)
+    \item \textbf{Ostali akteri:} Zaposleni (predaje i prima vozilo, odobrava troškove, poručuje delove i obaveštava kupce)
+    \item \textbf{Cilj:} Omogućiti mehaničaru da popravi neispravno vozilo i evidentira radove, kako bi vozilo ponovo bilo dostupno.
+    \item \textbf{Kratak opis:} Mehaničar preuzima otvoreni nalog za popravku, pregleda vozilo i procenjuje troškove. Zaposleni odobrava popravku, po potrebi poručuje delove i obaveštava kupce čije su rezervacije pogođene. Po završetku popravke mehaničar vraća vozilo, a ono ponovo postaje dostupno.
 \end{itemize}
 
-\subsubsection*{Preduslovi}
+\subsubsection{Preduslovi}
+
 \begin{itemize}
     \item Mehaničar i zaposleni su prijavljeni na sistem.
-    \item Postoji nalog za popravku sa statusom \texttt{OTVOREN}, a vozilo ima status \texttt{NEISPRAVNO}. Nalog se otvara pri vraćanju vozila (SU Z2, A2) ili kada zaposleni uoči kvar pri redovnom pregledu.
+    \item Postoji nalog za popravku sa statusom \texttt{OTVOREN}, a vozilo ima status \texttt{NEISPRAVNO}. Nalog se otvara pri vraćanju vozila (slučaj upotrebe \enquote{Vraćanje vozila}, tok A2) ili kada zaposleni uoči kvar pri redovnom pregledu.
 \end{itemize}
 
-\subsubsection*{Postuslovi}
-\begin{itemize}
-    \item Nalog ima status \texttt{ZATVOREN}, a evidentirani su izvedeni radovi, ugrađeni delovi i troškovi.
-    \item Vozilo ima status \texttt{DOSTUPNO}.
-    \item Ako popravka nije odobrena, nalog ima status \texttt{ODBIJEN}, a vozilo \texttt{DEAKTIVIRANO}.
-\end{itemize}
+\subsubsection{Osnovni tok događaja}
 
-\subsubsection*{Osnovni tok}
 \begin{enumerate}
     \item Mehaničar otvara listu naloga za popravku.
     \item Sistem prikazuje otvorene naloge sa opisom kvara, zapisnikom i fotografijama.
@@ -342,16 +335,17 @@ mehaničar vraća vozilo, a ono ponovo postaje dostupno.
     \item Sistem menja status naloga u \texttt{ZATVOREN}, a vozila u \texttt{DOSTUPNO}. Slučaj upotrebe se završava.
 \end{enumerate}
 
-\subsubsection*{Alternativni tokovi}
-\begin{description}[style=nextline]
-    \item[A1: Zaposleni ne odobrava popravku] \textit{Nastaje u koraku 8.}
+\subsubsection{Alternativni tokovi}
+
+\begin{itemize}
+    \item \textbf{A1 - Zaposleni ne odobrava popravku:} \textit{Nastaje u koraku 8.}
     \begin{enumerate}[label=A1.\arabic*]
         \item Zaposleni unosi razlog (popravka je skuplja od vrednosti vozila ili se ne isplati).
         \item Sistem menja status naloga u \texttt{ODBIJEN}, a vozila u \texttt{DEAKTIVIRANO}.
     \end{enumerate}
     \textit{Slučaj upotrebe se završava.}
 
-    \item[A2: Popravka pogađa postojeće rezervacije] \textit{Nastaje u koraku 9.}
+    \item \textbf{A2 - Popravka pogađa postojeće rezervacije:} \textit{Nastaje u koraku 9.}
     \begin{enumerate}[label=A2.\arabic*]
         \item Sistem prikazuje rezervacije ovog vozila koje padaju u period popravke.
         \item Zaposleni svakoj rezervaciji dodeljuje zamensko vozilo iste ili više kategorije.
@@ -359,7 +353,7 @@ mehaničar vraća vozilo, a ono ponovo postaje dostupno.
     \end{enumerate}
     \textit{Nastavlja se korakom 10.}
 
-    \item[A3: Delovi nisu na stanju] \textit{Nastaje u koraku 10.}
+    \item \textbf{A3 - Delovi nisu na stanju:} \textit{Nastaje u koraku 10.}
     \begin{enumerate}[label=A3.\arabic*]
         \item Mehaničar javlja zaposlenom koji delovi nedostaju.
         \item Zaposleni poručuje delove i unosi rok isporuke.
@@ -367,24 +361,34 @@ mehaničar vraća vozilo, a ono ponovo postaje dostupno.
     \end{enumerate}
     \textit{Kada delovi stignu, nastavlja se korakom 10.}
 
-    \item[A4: Kontrola nije uspešna] \textit{Nastaje u koraku 13.}
+    \item \textbf{A4 - Kontrola nije uspešna:} \textit{Nastaje u koraku 13.}
     \begin{enumerate}[label=A4.\arabic*]
         \item Mehaničar unosi nalaz kontrole.
     \end{enumerate}
     \textit{Nastavlja se korakom 10.}
-\end{description}
+\end{itemize}
 
-\subsubsection*{Specijalni zahtevi}
+\subsubsection{Postuslovi}
+
+\begin{itemize}
+    \item Nalog ima status \texttt{ZATVOREN}, a evidentirani su izvedeni radovi, ugrađeni delovi i troškovi.
+    \item Vozilo ima status \texttt{DOSTUPNO}.
+    \item Ako popravka nije odobrena, nalog ima status \texttt{ODBIJEN}, a vozilo \texttt{DEAKTIVIRANO}.
+\end{itemize}
+
+\subsubsection{Specijalni zahtevi}
+
 \begin{itemize}
     \item Popravka ne sme da počne pre nego što je zaposleni odobri.
     \item Mehaničar ne može direktno da menja status vozila, već samo kroz nalog za popravku.
     \item Vozilo sa statusom \texttt{NEISPRAVNO} ne može se rezervisati ni izdati.
 \end{itemize}
 
-\subsubsection*{Dodatne informacije}
+\subsubsection{Dodatne informacije}
+
 \begin{itemize}
     \item \textbf{Mehaničar} je zaposlen u radionici agencije i ima pristup samo nalozima za popravku i podacima o vozilima.
-    \item \textbf{Forma „Nalog za popravku“} sadrži: vozilo, opis kvara i fotografije, dijagnozu, potrebne delove, procenu i stvarne troškove, očekivani i stvarni datum završetka i status naloga.
+    \item \textbf{Forma \enquote{Nalog za popravku}} sadrži: vozilo, opis kvara i fotografije, dijagnozu, potrebne delove, procenu i stvarne troškove, očekivani i stvarni datum završetka i status naloga.
     \item Statusi naloga i vozila i prelazi između njih prikazani su na dijagramima stanja.
 \end{itemize}
 
@@ -395,15 +399,14 @@ mehaničar vraća vozilo, a ono ponovo postaje dostupno.
     \label{fig:akt-popravka}
 \end{figure}
 
-% =====================================================================
 \subsection{Prateći dijagrami}
-% =====================================================================
 
-\subsubsection*{Dijagrami stanja}
+\subsubsection{Dijagrami stanja}
+
 Najam prolazi kroz statuse \texttt{REZERVISANO}, \texttt{AKTIVAN}, \texttt{KASNI},
 \texttt{ZAVRŠEN} i \texttt{OTKAZANO}. Prelaz u \texttt{KASNI} sistem vrši
 automatski kada istekne rok vraćanja. Statusi vozila i naloga za popravku
-povezuju slučajeve upotrebe Z2 i Z3.
+povezuju slučajeve upotrebe \enquote{Vraćanje vozila} i \enquote{Popravka vozila}.
 
 \begin{figure}[H]
     \centering
@@ -426,7 +429,8 @@ povezuju slučajeve upotrebe Z2 i Z3.
     \label{fig:stanja-naloga}
 \end{figure}
 
-\subsubsection*{BPMN dijagram saradnje: najam vozila}
+\subsubsection{BPMN dijagram saradnje: najam vozila}
+
 Dijagram prikazuje tri procesa (bazena): kupca, zaposlenog u poslovnici i
 informacioni sistem. Svaki proces ima svoj početak i kraj, a procesi su
 povezani isprekidanim strelicama (porukama) uz koje su navedeni podaci i
@@ -443,7 +447,8 @@ vraćanju ili istek roka. Ako rok istekne, sistem menja status najma u
     \label{fig:bpmn-najam}
 \end{sidewaysfigure}
 
-\subsubsection*{DFD nivo 0}
+\subsubsection{DFD nivo 0}
+
 Slučajevi upotrebe slični po aktivnosti grupisani su u pet procesa. Fizički
 predmeti (vozilo, ključevi) nisu tokovi podataka i nisu prikazani. Skladišta
 D2, D3 i D5 nacrtana su dva puta radi preglednosti.

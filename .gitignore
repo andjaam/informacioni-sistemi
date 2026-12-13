@@ -1,0 +1,29 @@
+# Pomoćni fajlovi koje pravi LaTeX (komituju se samo .tex i .pdf)
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.idx
+*.ilg
+*.ind
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+
+# Rezervne kopije draw.io i editora
+*.bkp
+*.bak
+*~

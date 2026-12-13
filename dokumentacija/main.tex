@@ -1,20 +1,69 @@
-
 \documentclass[a4paper,12pt]{article}
+
+% Centralni fajl dokumentacije. Svi paketi se učitavaju ovde, a poglavlja
+% (fajlovi u folderu poglavlja/) sadrže samo tekst, bez \documentclass i
+% \begin{document}. Sve putanje (\input i slike) pišu se u odnosu na ovaj fajl.
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[serbian]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{grffile}   % razmaci u nazivima slika
+\usepackage{float}
+\usepackage{rotating}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\DeclareQuoteStyle{serbian}{\quotedblbase}{\textquotedblright}{\quotesinglbase}{\textquoteright}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=cyan,
+}
+
+\setcounter{tocdepth}{2} % sadržaj: samo poglavlja i pojedinačni slučajevi upotrebe
+
+\date{}
 
 \begin{document}
+
+\begin{titlepage}
+    \centering
+    {\LARGE Univerzitet u Beogradu}\\[0.5cm]
+    {\LARGE Matematički fakultet}\\[2.5cm]
+
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\Huge \textbf{Informacioni sistem\\[0.3cm] rent-a-car agencije}\par}
+    \vspace{0.2cm}
+    \rule{\linewidth}{0.5mm} \\[3cm]
+
+    \begin{flushleft} \large
+        \textbf{Autori:}\\
+        Anđela Milićević\\
+        Luka Adžić\\
+        Uroš Pešić
+    \end{flushleft}
+
+    \vfill
+
+    {\Large \today}
+\end{titlepage}
 
 \tableofcontents
 
 \newpage
 
 \input{poglavlja/uvod.tex}
+
 \input{poglavlja/poslovni_sistem.tex}
+
 \input{poglavlja/akteri.tex}
+
 \input{poglavlja/funkcionalni_zahtevi.tex}
+
 \input{poglavlja/slucajevi_upotrebe.tex}
 
 \end{document}
