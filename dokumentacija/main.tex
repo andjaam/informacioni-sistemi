@@ -263,7 +263,7 @@ koristi komponentu na njenom kraju.
     pretraga i pregled vozila, online rezervacija, pregled i otkazivanje
     sopstvenih rezervacija.
     \item \textbf{Aplikacija za poslovnicu} -- rad na šalteru i u radionici:
-    upravljanje vozilima, rezervacija na šalteru, preuzimanje i vraćanje
+    upravljanje korisnicima i vozilima, rezervacija na šalteru, preuzimanje i vraćanje
     vozila, nalozi za popravku. Prikazuje samo funkcije dozvoljene ulozi
     prijavljenog korisnika (zaposleni ili mehaničar). Ugovor, zapisnik o
     stanju vozila i račun štampa na lokalnom štampaču u poslovnici.
@@ -292,7 +292,7 @@ koristi komponentu na njenom kraju.
         \hline
         \textbf{Servis} & \textbf{Odgovornost} & \textbf{Zahtevi / SU} \\
         \hline
-        Servis korisnika & registracija, prijava, podaci o kupcima i zaposlenima, blokada kupca sa dugom & FR01--FR04 \\
+        Servis korisnika & registracija, prijava, podaci o kupcima i zaposlenima, blokada kupca sa dugom & FR01--FR04; registracija, prijava i upravljanje korisnicima \\
         \hline
         Servis vozila & vozni park, kategorije i cene, statusi vozila & FZ05--FZ09; dodavanje, izmena, deaktivacija i pretraga vozila \\
         \hline
@@ -460,35 +460,35 @@ skicama su izmišljeni.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_prijava_registracija.png}
+    \includegraphics[width=0.92\textwidth]{skice/kupac_prijava_registracija.png}
     \caption{Prijava i registracija. Posetilac se prijavljuje ili otvara nalog. Ponudu vozila može da pregleda i bez prijave.}
     \label{fig:skica-kupac-prijava-registracija}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_pretraga_vozila.png}
+    \includegraphics[width=0.92\textwidth]{skice/kupac_pretraga_vozila.png}
     \caption{Pretraga vozila. Kupac zadaje period i filtere, a za svako dostupno vozilo vidi cenu po danu i ukupnu cenu.}
     \label{fig:skica-kupac-pretraga-vozila}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_rezervacija.png}
+    \includegraphics[width=0.92\textwidth]{skice/kupac_rezervacija.png}
     \caption{Detalji vozila i rezervacija. Pre potvrde kupac vidi vozilo, period i ukupnu cenu. Plaćanje je pri preuzimanju.}
     \label{fig:skica-kupac-rezervacija}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_moje_rezervacije.png}
+    \includegraphics[width=0.92\textwidth]{skice/kupac_moje_rezervacije.png}
     \caption{Moje rezervacije. Izmena i otkazivanje ponuđeni su samo za rezervacije koje još nisu počele.}
     \label{fig:skica-kupac-moje-rezervacije}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_profil.png}
+    \includegraphics[width=0.92\textwidth]{skice/kupac_profil.png}
     \caption{Moj profil. Ime, prezime i datum rođenja su zaključani, jer ih menja samo zaposleni.}
     \label{fig:skica-kupac-profil}
 \end{figure}
@@ -497,28 +497,28 @@ skicama su izmišljeni.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_izdavanje_vozila.png}
+    \includegraphics[width=0.92\textwidth]{skice/poslovnica_izdavanje_vozila.png}
     \caption{Izdavanje vozila. Ceo postupak na šalteru je na jednom ekranu: kupac, rezervacija, naplata, ugovor i zapisnik.}
     \label{fig:skica-poslovnica-izdavanje-vozila}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_vracanje_vozila.png}
+    \includegraphics[width=0.92\textwidth]{skice/poslovnica_vracanje_vozila.png}
     \caption{Vraćanje vozila. Stanje pri vraćanju upoređuje se sa stanjem pri preuzimanju, a dodatni troškovi se obračunavaju pored njega.}
     \label{fig:skica-poslovnica-vracanje-vozila}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_vozila.png}
+    \includegraphics[width=0.92\textwidth]{skice/poslovnica_vozila.png}
     \caption{Upravljanje vozilima. Lista vozila je levo, a podaci izabranog vozila i akcije nad njim desno.}
     \label{fig:skica-poslovnica-vozila}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_korisnici.png}
+    \includegraphics[width=0.92\textwidth]{skice/poslovnica_korisnici.png}
     \caption{Upravljanje korisnicima. Zaposleni traži korisnika, menja mu podatke, deaktivira nalog ili otvara novi.}
     \label{fig:skica-poslovnica-korisnici}
 \end{figure}
@@ -527,7 +527,7 @@ skicama su izmišljeni.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/radionica_nalog_za_popravku.png}
+    \includegraphics[width=0.92\textwidth]{skice/radionica_nalog_za_popravku.png}
     \caption{Nalozi za popravku. Mehaničar preuzima nalog, unosi dijagnozu i procenu, šalje ih na odobrenje i na kraju evidentira izvedene radove.}
     \label{fig:skica-radionica-nalog-za-popravku}
 \end{figure}
