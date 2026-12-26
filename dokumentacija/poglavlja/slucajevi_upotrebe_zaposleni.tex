@@ -30,7 +30,7 @@ Plaćanje se vrši pri preuzimanju vozila.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{dijagrami/UML/su_zaposleni.png}
-    \caption{Dijagram slučajeva upotrebe: preuzimanje, vraćanje i popravka vozila}
+    \caption{Dijagram slučajeva upotrebe zaposlenog i mehaničara}
     \label{fig:su-zaposleni}
 \end{figure}
 
@@ -57,14 +57,14 @@ Plaćanje se vrši pri preuzimanju vozila.
 
 \begin{enumerate}
     \item Kupac dolazi na šalter i predaje zaposlenom ličnu kartu i vozačku dozvolu.
-    \item Zaposleni unosi broj lične karte u sistem.
+    \item Zaposleni unosi broj vozačke dozvole u sistem.
     \item Sistem pronalazi kupca i proverava da li za današnji dan postoji rezervacija sa statusom \texttt{REZERVISANO}.
     \item Ako rezervacija postoji, izvršava se podtok S1, a ako ne postoji, podtok S2.
     \item Zaposleni sa kupcem usmeno potvrđuje vozilo, period najma i cenu.
-    \item Zaposleni proverava ličnu kartu i vozačku dozvolu (važenje, fotografija, kategorija) i unosi broj i datum važenja vozačke dozvole.
+    \item Zaposleni proverava ličnu kartu i vozačku dozvolu (važenje, fotografija, kategorija) i unosi datum važenja vozačke dozvole.
     \item Sistem proverava da vozačka dozvola važi do kraja perioda najma i ažurira podatke kupca.
     \item Sistem obračunava iznos i generiše ugovor o najmu.
-    \item Zaposleni objašnjava kupcu uslove ugovora: rok i mesto vraćanja, pravilo o gorivu, penale za kašnjenje i postupak u slučaju kvara.
+    \item Zaposleni objašnjava kupcu uslove ugovora: rok i mesto vraćanja, dozvoljenu kilometražu, pravilo o gorivu, penale za kašnjenje i postupak u slučaju kvara.
     \item Kupac plaća iznos najma gotovinom ili karticom.
     \item Zaposleni evidentira uplatu u sistemu.
     \item Sistem čuva uplatu i generiše račun.
@@ -92,7 +92,7 @@ Plaćanje se vrši pri preuzimanju vozila.
     \item \textbf{S2 - Kupac nema rezervaciju (rezervacija na šalteru):} (pokreće se u koraku 4)
     \begin{enumerate}[label=S2.\arabic*]
         \item Kupac navodi zaposlenom željeni period i tip vozila.
-        \item Zaposleni unosi period i kriterijume pretrage (kategorija, menjač, broj sedišta).
+        \item Zaposleni unosi period i kriterijume pretrage (kategorija, marka, maksimalna cena po danu).
         \item Sistem prikazuje vozila dostupna u tom periodu, sa cenama.
         \item Zaposleni predstavlja ponudu, a kupac bira vozilo.
         \item Ako kupac ne postoji u sistemu, zaposleni unosi njegove podatke sa lične karte, a kupac mu saopštava broj telefona i mejl adresu.
@@ -163,8 +163,8 @@ Plaćanje se vrši pri preuzimanju vozila.
 \subsubsection{Dodatne informacije}
 
 \begin{itemize}
-    \item \textbf{Forma \enquote{Izdavanje vozila}} sadrži: broj lične karte (polje za pretragu), podatke o kupcu, podatke o rezervaciji (vozilo, period, cena), broj i datum važenja vozačke dozvole, način plaćanja i dugme za potvrdu primopredaje.
-    \item \textbf{Ugovor o najmu} sadrži: podatke o kupcu i vozilu, period i mesto preuzimanja i vraćanja, ukupnu cenu, pravilo o gorivu (\enquote{pun–pun}), tarifu penala za kašnjenje i potpise obe strane.
+    \item \textbf{Forma \enquote{Izdavanje vozila}} sadrži: broj vozačke dozvole (polje za pretragu), podatke o kupcu, podatke o rezervaciji (vozilo, period, cena), datum važenja vozačke dozvole, način plaćanja i dugme za potvrdu primopredaje.
+    \item \textbf{Ugovor o najmu} sadrži: podatke o kupcu i vozilu, period i mesto preuzimanja i vraćanja, ukupnu cenu, dozvoljenu kilometražu i cenu po kilometru preko nje, pravilo o gorivu (\enquote{pun–pun}), tarifu penala za kašnjenje i potpise obe strane.
     \item \textbf{Zapisnik o stanju vozila} sadrži: datum i vreme, kilometražu, nivo goriva, skicu vozila sa označenim oštećenjima, spisak opreme (rezervni točak, prva pomoć, trougao) i potpise.
     \item Ulogu zaposlenog može obavljati bilo koji radnik na šalteru; posebna ovlašćenja nisu potrebna.
 \end{itemize}
@@ -283,6 +283,7 @@ Plaćanje se vrši pri preuzimanju vozila.
 
 \begin{itemize}
     \item \textbf{Tarifa penala}: kašnjenje do 59 minuta se ne naplaćuje; svaki započeti sat preko toga naplaćuje se 15\% dnevne cene; kašnjenje duže od 4 sata naplaćuje se kao dodatni dan.
+    \item \textbf{Prekoračena kilometraža}: sistem od kilometraže pri vraćanju oduzima kilometražu pri preuzimanju i dobijenu razliku poredi sa dozvoljenom kilometražom iz ugovora. Kilometri preko dozvoljenih naplaćuju se po ceni iz ugovora.
     \item Kada istekne rok vraćanja, sistem automatski menja status najma u \texttt{KASNI} i obaveštava zaposlenog, koji telefonom kontaktira kupca (videti BPMN dijagram).
     \item \textbf{Forma \enquote{Vraćanje vozila}} sadrži: broj ugovora, prikaz zapisnika sa preuzimanja, polja za vreme vraćanja, kilometražu, gorivo i oštećenja, obračun troškova i način plaćanja.
     \item \textbf{Zapisnik o vraćanju} ima isti oblik kao zapisnik o preuzimanju, uz listu novih oštećenja i obračun dodatnih troškova.
@@ -311,7 +312,7 @@ Plaćanje se vrši pri preuzimanju vozila.
 
 \begin{itemize}
     \item Mehaničar i zaposleni su prijavljeni na sistem.
-    \item Postoji nalog za popravku sa statusom \texttt{OTVOREN}, a vozilo ima status \texttt{NEISPRAVNO}. Nalog se otvara pri vraćanju vozila (slučaj upotrebe \enquote{Vraćanje vozila}, tok A2) ili kada zaposleni uoči kvar pri redovnom pregledu.
+    \item Postoji nalog za popravku sa statusom \texttt{OTVOREN}, a vozilo ima status \texttt{NEISPRAVNO}. Nalog se otvara pri vraćanju vozila (slučaj upotrebe \enquote{Vraćanje vozila}, tok A2) ili kada se kvar evidentira van najma (slučaj upotrebe \enquote{Evidentiranje tehničke neispravnosti vozila}).
 \end{itemize}
 
 \subsubsection{Osnovni tok događaja}
@@ -341,6 +342,7 @@ Plaćanje se vrši pri preuzimanju vozila.
     \item \textbf{A1 - Zaposleni ne odobrava popravku:} \textit{Nastaje u koraku 8.}
     \begin{enumerate}[label=A1.\arabic*]
         \item Zaposleni unosi razlog (popravka je skuplja od vrednosti vozila ili se ne isplati).
+        \item Sistem prikazuje buduće rezervacije ovog vozila. Zaposleni svakoj dodeljuje zamensko vozilo i obaveštava kupce, kao u koracima A2.2 i A2.3.
         \item Sistem menja status naloga u \texttt{ODBIJEN}, a vozila u \texttt{DEAKTIVIRANO}.
     \end{enumerate}
     \textit{Slučaj upotrebe se završava.}
@@ -373,7 +375,7 @@ Plaćanje se vrši pri preuzimanju vozila.
 \begin{itemize}
     \item Nalog ima status \texttt{ZATVOREN}, a evidentirani su izvedeni radovi, ugrađeni delovi i troškovi.
     \item Vozilo ima status \texttt{DOSTUPNO}.
-    \item Ako popravka nije odobrena, nalog ima status \texttt{ODBIJEN}, a vozilo \texttt{DEAKTIVIRANO}.
+    \item Ako popravka nije odobrena, nalog ima status \texttt{ODBIJEN}, a vozilo \texttt{DEAKTIVIRANO} i nema budućih rezervacija.
 \end{itemize}
 
 \subsubsection{Specijalni zahtevi}
