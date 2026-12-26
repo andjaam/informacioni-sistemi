@@ -64,6 +64,472 @@
 
 \input{poglavlja/funkcionalni_zahtevi.tex}
 
-\input{poglavlja/slucajevi_upotrebe.tex}
+\section{Slučajevi upotrebe}
+
+% Upravljanje vozilima
+\input{poglavlja/slucajevi_upotrebe/dodavanje_vozila.tex}
+\input{poglavlja/slucajevi_upotrebe/izmena_vozila.tex}
+\input{poglavlja/slucajevi_upotrebe/deaktivacija_vozila.tex}
+\input{poglavlja/slucajevi_upotrebe/pretraga_vozila.tex}
+\input{poglavlja/slucajevi_upotrebe/neispravnost_vozila.tex}
+
+% Kupac
+\input{poglavlja/slucajevi_upotrebe_kupac.tex}
+
+% Zaposleni: upravljanje korisnicima
+\setlength{\emergencystretch}{2em}
+\subsection{Upravljanje korisnicima}
+
+\subsubsection{Osnovne informacije}
+
+\begin{itemize}
+    \item \textbf{Naziv:} Upravljanje korisnicima
+    \item \textbf{Primarni akter:} Zaposleni
+    \item \textbf{Cilj:} Omogućiti zaposlenom da vodi tačnu i ažurnu evidenciju o korisnicima sistema.
+    \item \textbf{Kratak opis:} Zaposleni pretražuje korisnike (kupce, zaposlene i mehaničare), otvara nalog novom korisniku, menja podatke postojećeg i deaktivira ili ponovo aktivira nalog. Nalozi se ne brišu, već se deaktiviraju, da bi istorija najmova ostala sačuvana.
+\end{itemize}
+
+\subsubsection{Preduslovi}
+
+\begin{itemize}
+    \item Zaposleni je prijavljen na sistem.
+\end{itemize}
+
+\subsubsection{Osnovni tok događaja}
+
+\begin{enumerate}
+    \item Zaposleni otvara sekciju \enquote{Upravljanje korisnicima}.
+    \item Sistem prikazuje listu korisnika i polja za pretragu.
+    \item Zaposleni unosi kriterijum pretrage (ime, prezime, adresa elektronske pošte, telefon ili broj vozačke dozvole) ili bira opciju \enquote{Novi korisnik}.
+    \item Sistem prikazuje pronađene korisnike, odnosno praznu formu za unos.
+    \item Zaposleni bira akciju: za novog korisnika izvršava se podtok S1, za izmenu podataka podtok S2, a za promenu statusa naloga podtok S3.
+    \item Zaposleni potvrđuje akciju.
+    \item Sistem proverava ispravnost podataka i uslove za izabranu akciju.
+    \item Sistem čuva promenu i prikazuje poruku o uspehu.
+\end{enumerate}
+
+\subsubsection{Podtokovi}
+
+\begin{itemize}
+    \item \textbf{S1 - Novi korisnik}
+    \begin{enumerate}[label=S1.\arabic*]
+        \item Zaposleni bira vrstu naloga: kupac, zaposleni ili mehaničar.
+        \item Zaposleni unosi ime, prezime i adresu elektronske pošte, a za kupca i datum rođenja, broj telefona i broj vozačke dozvole.
+        \item Po uspešnom čuvanju u koraku 8 nalog dobija status \texttt{AKTIVAN}, a sistem korisniku šalje poruku sa vezom za postavljanje lozinke. Zaposleni ne zna lozinku korisnika.
+    \end{enumerate}
+
+    \item \textbf{S2 - Izmena podataka}
+    \begin{enumerate}[label=S2.\arabic*]
+        \item Zaposleni bira korisnika iz liste, a sistem prikazuje njegove podatke.
+        \item Zaposleni menja podatke. Za razliku od kupca, zaposleni može da izmeni i ime, prezime i datum rođenja, na osnovu ličnog dokumenta.
+    \end{enumerate}
+
+    \item \textbf{S3 - Promena statusa naloga}
+    \begin{enumerate}[label=S3.\arabic*]
+        \item Zaposleni bira korisnika iz liste, a sistem prikazuje njegove podatke i trenutni status naloga.
+        \item Zaposleni bira deaktivaciju aktivnog, odnosno ponovnu aktivaciju deaktiviranog naloga.
+        \item Sistem traži potvrdu i upozorava da korisnik sa deaktiviranim nalogom ne može da se prijavi.
+    \end{enumerate}
+\end{itemize}
+
+\subsubsection{Alternativni tokovi}
+
+\begin{itemize}
+    \item \textbf{A1 - Korisnik nije pronađen:} \textit{Nastaje u koraku 4.}
+    Sistem prikazuje poruku da nema korisnika koji odgovaraju kriterijumu. \textit{Nastavlja se korakom 3.}
+
+    \item \textbf{A2 - Neispravni ili nepotpuni podaci:} \textit{Nastaje u koraku 7.}
+    Sistem označava polja koja treba ispraviti i ne čuva promenu. \textit{Nastavlja se korakom 3.}
+
+    \item \textbf{A3 - Korisnik već postoji:} \textit{Nastaje u koraku 7.}
+    Adresa elektronske pošte ili broj vozačke dozvole već pripada drugom nalogu. Sistem prikazuje upozorenje i ne čuva promenu. \textit{Nastavlja se korakom 3.}
+
+    \item \textbf{A4 - Deaktivacija nije dozvoljena:} \textit{Nastaje u koraku 7.}
+    Kupac ima rezervaciju ili najam koji nije završen, ili zaposleni pokušava da deaktivira sopstveni nalog. Sistem prikazuje razlog i ne menja status. \textit{Nastavlja se korakom 3.}
+
+    \item \textbf{A5 - Odustajanje:} \textit{Nastaje u koraku 6.}
+    Zaposleni ne potvrđuje akciju i sistem ne čuva promenu. \textit{Slučaj upotrebe se završava.}
+\end{itemize}
+
+\subsubsection{Postuslovi}
+
+\begin{itemize}
+    \item Nalog korisnika je kreiran, izmenjen, deaktiviran ili ponovo aktiviran.
+    \item Korisnik čiji je nalog deaktiviran ne može da se prijavi na sistem, a podaci o njegovim ranijim najmovima ostaju sačuvani.
+    \item Ako je zaposleni odustao ili provera nije uspela, podaci ostaju nepromenjeni.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{dijagrami/dijagrami aktivnosti/aktivnost_korisnici.png}
+    \caption{Dijagram aktivnosti: upravljanje korisnicima}
+    \label{fig:akt-korisnici}
+\end{figure}
+
+% Zaposleni i mehaničar: preuzimanje, vraćanje i popravka, prateći dijagrami
+\input{poglavlja/slucajevi_upotrebe_zaposleni.tex}
+
+\section{Model baze podataka}
+
+Model baze podataka prikazan je dijagramom klasa
+(slika~\ref{fig:dijagram-klasa}). Svaka klasa odgovara jednoj tabeli relacione
+baze. Oznaka PK označava primarni, a FK strani ključ.
+
+\begin{itemize}
+    \item \textbf{Kupac} -- lični i kontakt podaci, broj vozačke dozvole, heš lozinke i status naloga.
+    \item \textbf{Zaposleni} -- podaci o radnicima agencije koji koriste sistem.
+    \item \textbf{KategorijaVozila} -- naziv i opis kategorije i penal po satu kašnjenja.
+    \item \textbf{Vozilo} -- podaci o vozilu, cena po danu i trenutni status. Svako vozilo pripada tačno jednoj kategoriji.
+    \item \textbf{Iznajmljivanje} -- rezervacija, odnosno najam jednog vozila od strane jednog kupca, sa periodom, cenom i statusom. Ako je kreirano na šalteru, čuva se i zaposleni koji ga je uneo; kod rezervacije preko interneta to polje je prazno.
+    \item \textbf{PregledVozila} -- stanje vozila (kilometraža, nivo goriva, napomena) koje zaposleni beleži pri preuzimanju i pri vraćanju, pa jedno iznajmljivanje ima najviše dva pregleda.
+    \item \textbf{Ostecenje} -- oštećenje uočeno pri pregledu, sa opisom i iznosom štete.
+    \item \textbf{Penal} -- broj sati kašnjenja i obračunat iznos. Iznajmljivanje ima najviše jedan penal.
+    \item \textbf{Neispravnost} -- kvar vozila koji je prijavio zaposleni, sa statusom i datumom otklanjanja.
+\end{itemize}
+
+Cena po danu čuva se i u iznajmljivanju, a ne samo u vozilu, da kasnija
+promena cenovnika ne bi uticala na već napravljene rezervacije.
+
+\begin{sidewaysfigure}
+    \centering
+    \includegraphics[width=0.95\textheight,height=0.85\textwidth,keepaspectratio]{dijagrami/baza podataka/dijagram_klasa.jpeg}
+    \caption{Dijagram klasa}
+    \label{fig:dijagram-klasa}
+\end{sidewaysfigure}
+
+% =====================================================================
+% Predlog arhitekture sistema (zadatak 5)
+% Uključuje se u main.tex: \input{poglavlja/arhitektura.tex}
+% Potrebni paketi u main.tex: graphicx, float
+% =====================================================================
+
+\section{Predlog arhitekture sistema}
+
+U ovom poglavlju opisano je kako bi informacioni sistem rent-a-car agencije
+bio tehnički realizovan: od kojih delova se sastoji, gde se ti delovi
+izvršavaju i kako međusobno komuniciraju. Arhitektura je izvedena iz
+funkcionalnih zahteva i slučajeva upotrebe opisanih u prethodnim poglavljima.
+
+\subsection{Arhitektonski stil}
+
+Predlaže se \textbf{klijent--server arhitektura sa tri sloja}:
+
+\begin{itemize}
+    \item \textbf{Prezentacioni sloj} čine dve klijentske aplikacije koje se
+    izvršavaju u veb pregledaču: veb aplikacija za kupce i aplikacija za
+    poslovnicu koju koriste zaposleni i mehaničar.
+    \item \textbf{Poslovni sloj} je serverska aplikacija koja klijentima nudi
+    REST API i sadrži svu poslovnu logiku: proveru dostupnosti vozila,
+    obračun cene i penala, promene statusa najma, vozila i naloga za popravku.
+    \item \textbf{Sloj podataka} čine relaciona baza podataka i skladište fajlova za generisane dokumente
+    i fotografije oštećenja.
+\end{itemize}
+
+Ovaj stil je izabran iz sledećih razloga:
+
+\begin{itemize}
+    \item Sistem koriste tri vrste korisnika (kupac, zaposleni, mehaničar) na
+    različitim mestima: kupac od kuće preko interneta, a zaposleni i
+    mehaničar u poslovnici i radionici. Svi moraju da vide iste podatke u
+    istom trenutku; na primer, vozilo rezervisano online ne sme se istovremeno
+    izdati na šalteru. Zato su podaci i poslovna pravila na jednom mestu, na
+    serveru.
+    \item Klijenti ne pristupaju bazi direktno, već samo preko API-ja. Pravila
+    (npr. da se vozilo ne izdaje bez potpisanog ugovora i evidentirane uplate)
+    proveravaju se na serveru i ne mogu se zaobići iz klijenta.
+    \item Klijentske aplikacije rade u veb pregledaču, pa na računarima u
+    poslovnici nije potrebna instalacija, a kupac može da koristi računar ili
+    telefon.
+    \item Slojevi se mogu razvijati i menjati nezavisno: na primer, kasnije se
+    može dodati mobilna aplikacija koja koristi isti REST API.
+\end{itemize}
+
+\subsection{Komponente sistema}
+
+Na slici~\ref{fig:komponente} prikazan je dijagram komponenti.
+Isprekidane strelice predstavljaju zavisnosti: komponenta na početku strelice
+koristi komponentu na njenom kraju.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dijagrami/arhitektura/dijagram_komponenti.png}
+    \caption{Dijagram komponenti}
+    \label{fig:komponente}
+\end{figure}
+
+\subsubsection*{Prezentacioni sloj}
+\begin{itemize}
+    \item \textbf{Veb aplikacija za kupce} -- registracija i prijava,
+    pretraga i pregled vozila, online rezervacija, pregled i otkazivanje
+    sopstvenih rezervacija.
+    \item \textbf{Aplikacija za poslovnicu} -- rad na šalteru i u radionici:
+    upravljanje vozilima, rezervacija na šalteru, preuzimanje i vraćanje
+    vozila, nalozi za popravku. Prikazuje samo funkcije dozvoljene ulozi
+    prijavljenog korisnika (zaposleni ili mehaničar). Ugovor, zapisnik o
+    stanju vozila i račun štampa na lokalnom štampaču u poslovnici.
+\end{itemize}
+
+\subsubsection*{Poslovni sloj}
+\begin{itemize}
+    \item \textbf{REST API (kontroleri)} -- jedina ulazna tačka u sistem.
+    Prima zahteve klijenata, proverava ulazne podatke i prosleđuje ih
+    odgovarajućem servisu.
+    \item \textbf{Autentifikacija i autorizacija} -- prijava korisnika,
+    izdavanje tokena (JWT) i provera da li uloga korisnika sme da izvrši
+    traženu operaciju.
+    \item \textbf{Servisi poslovne logike} -- svaki servis pokriva jednu
+    grupu funkcionalnih zahteva (tabela~\ref{tab:servisi}).
+    \item \textbf{Planer zadataka} -- periodično pokreće automatske provere:
+    najmu kome je istekao rok postavlja status \texttt{KASNI} i obaveštava
+    zaposlenog, a rezervaciju za koju se kupac nije pojavio u roku od 2 sata
+    otkazuje.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.4cm}|p{6.2cm}|p{3.6cm}|}
+        \hline
+        \textbf{Servis} & \textbf{Odgovornost} & \textbf{Zahtevi / SU} \\
+        \hline
+        Servis korisnika & registracija, prijava, podaci o kupcima i zaposlenima, blokada kupca sa dugom & FR01--FR04 \\
+        \hline
+        Servis vozila & vozni park, kategorije i cene, statusi vozila & FZ05--FZ09; dodavanje, izmena, deaktivacija i pretraga vozila \\
+        \hline
+        Servis rezervacija & provera dostupnosti, kreiranje, izmena i otkazivanje rezervacija & FZ10--FZ13; rezervacija kupca, podtok S2 preuzimanja vozila \\
+        \hline
+        Servis najma & preuzimanje i vraćanje vozila, ugovori, zapisnici o stanju vozila, kašnjenje & FZ14--FZ17; preuzimanje i vraćanje vozila \\
+        \hline
+        Servis naplate & obračun cene, penala i dodatnih troškova, uplate, računi, evidencija duga & preuzimanje i vraćanje vozila \\
+        \hline
+        Servis popravki & nalozi za popravku, dijagnoza, odobrenje, delovi & FZ09, FZ16; popravka vozila \\
+        \hline
+        Generator dokumenata & ugovor o najmu, zapisnici i računi u PDF formatu & preuzimanje i vraćanje vozila \\
+        \hline
+        Servis obaveštenja & mejl i SMS poruke: potvrda rezervacije, podsetnik za vraćanje, promena vozila & svi SU sa obaveštenjem kupca \\
+        \hline
+    \end{tabular}
+    \caption{Servisi poslovne logike i zahtevi koje pokrivaju}
+    \label{tab:servisi}
+\end{table}
+
+\subsubsection*{Sloj podataka}
+\begin{itemize}
+    \item \textbf{Repozitorijumi (ORM)} -- jedini deo sistema koji komunicira
+    sa bazom. Servisi rade sa objektima (Kupac, Vozilo, Iznajmljivanje\dots),
+    a repozitorijumi ih prevode u SQL upite.
+    \item \textbf{Baza podataka} -- relaciona baza sa tabelama iz modela baze
+    podataka. Transakcije obezbeđuju da se, na primer, uplata, potpisan ugovor
+    i promena statusa vozila sačuvaju zajedno ili se ne sačuva ništa.
+    \item \textbf{Skladište fajlova} -- generisani PDF dokumenti i fotografije
+    oštećenja. U bazi se čuva samo putanja do fajla.
+\end{itemize}
+
+\subsubsection*{Spoljni sistemi}
+\begin{itemize}
+    \item \textbf{Platni procesor (banka)} -- autorizuje plaćanje karticom
+    preko POS terminala na šalteru.
+    \item \textbf{Mejl / SMS servis} -- šalje obaveštenja kupcima.
+    \item \textbf{Lokalni štampač} -- štampa dokumente koje kupac potpisuje.
+\end{itemize}
+
+\subsubsection*{Primer saradnje komponenti}
+{\sloppy
+Dijagram sekvence za preuzimanje vozila (slika~\ref{fig:sekvenca-preuzimanje})
+prikazuje kako slojevi sarađuju u jednom slučaju upotrebe: zaposleni radi u
+aplikaciji za poslovnicu (\texttt{:FormaIzdavanjaVozila}), aplikacija šalje
+zahteve servisu najma (\texttt{:ServisNajma}), a servis čita i upisuje podatke
+u bazu (\texttt{:BazaPodataka}). Klijent nikada ne pristupa bazi direktno.\par}
+
+\subsection{Razmeštaj sistema}
+
+Dijagram razmeštaja (slika~\ref{fig:razmestaj}) prikazuje fizičke uređaje,
+izvršna okruženja na njima, softverske artefakte koji se na njih postavljaju
+i komunikacione veze između uređaja.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dijagrami/arhitektura/dijagram_razmestaja.png}
+    \caption{Dijagram razmeštaja}
+    \label{fig:razmestaj}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Računar ili telefon kupca} -- u veb pregledaču se izvršava
+    veb aplikacija za kupce.
+    \item \textbf{Računar na šalteru} -- u poslovnici i radionici; u veb
+    pregledaču se izvršava aplikacija za poslovnicu. Na računar su preko USB-a
+    povezani štampač i POS terminal.
+    \item \textbf{Aplikacioni server} -- virtuelna mašina sa Linux operativnim
+    sistemom. Nginx prima sve HTTPS zahteve, isporučuje statičke fajlove
+    klijentskih aplikacija i prosleđuje API zahteve serverskoj aplikaciji koja
+    se izvršava u Docker kontejneru. Na istom serveru nalazi se i skladište
+    fajlova.
+    \item \textbf{Server baze podataka} -- poseban server sa sistemom za
+    upravljanje bazom podataka. Dostupan je samo aplikacionom serveru, ne i sa
+    interneta.
+    \item \textbf{Spoljni sistemi} -- platni procesor banke i servis za slanje
+    mejlova i SMS poruka, kojima aplikacioni server pristupa preko HTTPS-a.
+    POS terminal komunicira sa bankom preko bankarske mreže.
+\end{itemize}
+
+\subsection{Predlog tehnologija}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{4.2cm}|p{9.2cm}|}
+        \hline
+        \textbf{Deo sistema} & \textbf{Predložena tehnologija} \\
+        \hline
+        Klijentske aplikacije & React (TypeScript), HTML i CSS \\
+        \hline
+        Serverska aplikacija & Java, Spring Boot (REST API, Spring Security za JWT i uloge) \\
+        \hline
+        Pristup podacima & Spring Data JPA (Hibernate) \\
+        \hline
+        Baza podataka & PostgreSQL \\
+        \hline
+        Generisanje dokumenata & biblioteka za PDF (npr. OpenPDF) \\
+        \hline
+        Razmeštaj & Docker, Nginx kao reverse proxy sa HTTPS sertifikatom \\
+        \hline
+        Razvoj & Git i GitHub \\
+        \hline
+    \end{tabular}
+    \caption{Predlog tehnologija}
+    \label{tab:tehnologije}
+\end{table}
+
+Tehnologije su izabrane zato što su široko rasprostranjene, besplatne i dobro
+dokumentovane, a pokrivaju sve potrebe sistema. Isti izbor koristiće se i za
+izradu prototipa.
+
+\subsection{Nefunkcionalni zahtevi}
+
+\begin{itemize}
+    \item \textbf{Bezbednost} -- sva komunikacija ide preko HTTPS-a; lozinke
+    se čuvaju samo kao heš; svaki zahtev proverava ulogu korisnika (kupac vidi
+    samo svoje rezervacije, mehaničar samo naloge za popravku i podatke o
+    vozilima).
+    \item \textbf{Konzistentnost podataka} -- provera dostupnosti i kreiranje
+    rezervacije izvršavaju se u jednoj transakciji, pa isto vozilo ne može
+    biti rezervisano dva puta za isti period, čak ni kada kupac i zaposleni
+    rezervišu istovremeno.
+    \item \textbf{Dostupnost} -- veb aplikacija za kupce dostupna je 24 sata
+    dnevno; baza se svakodnevno automatski arhivira (rezervna kopija).
+    \item \textbf{Performanse} -- pretraga dostupnih vozila i učitavanje
+    podataka o najmu na šalteru treba da traju kraće od 2 sekunde, kako kupac
+    ne bi čekao.
+    \item \textbf{Upotrebljivost} -- klijentske aplikacije rade u svim
+    savremenim veb pregledačima, a veb aplikacija za kupce prilagođava se i
+    ekranu telefona.
+    \item \textbf{Proširivost} -- nove funkcije dodaju se kao novi servisi
+    ili nove metode REST API-ja, bez izmena postojećih klijenata.
+\end{itemize}
+
+\section{Skice korisničkog interfejsa}
+
+Skice prikazuju raspored elemenata na glavnim ekranima veb aplikacije, a ne
+konačan izgled. Svaka vrsta korisnika posle prijave vidi samo svoj meni.
+Tabela~\ref{tab:skice} povezuje ekrane sa slučajevima upotrebe. Podaci na
+skicama su izmišljeni.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|p{4.6cm}|p{6.6cm}|}
+        \hline
+        \textbf{Korisnik} & \textbf{Ekran} & \textbf{Slučajevi upotrebe} \\ \hline
+        Kupac & Prijava i registracija & Registracija i prijava kupca \\ \hline
+        Kupac & Pretraga vozila & Pretraga vozila \\ \hline
+        Kupac & Detalji vozila i rezervacija & Rezervacija vozila \\ \hline
+        Kupac & Moje rezervacije & Pregled, izmena i otkazivanje rezervacije \\ \hline
+        Kupac & Moj profil & Izmena podataka kupca \\ \hline
+        Zaposleni & Izdavanje vozila & Preuzimanje vozila \\ \hline
+        Zaposleni & Vraćanje vozila & Vraćanje vozila \\ \hline
+        Zaposleni & Upravljanje vozilima & Dodavanje, izmena i deaktivacija vozila, evidentiranje neispravnosti \\ \hline
+        Zaposleni & Upravljanje korisnicima & Upravljanje korisnicima \\ \hline
+        Mehaničar & Nalozi za popravku & Popravka vozila \\ \hline
+    \end{tabular}
+    \caption{Ekrani i slučajevi upotrebe koje podržavaju}
+    \label{tab:skice}
+\end{table}
+
+\subsection{Ekrani: kupac}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_prijava_registracija.png}
+    \caption{Prijava i registracija. Posetilac se prijavljuje ili otvara nalog. Ponudu vozila može da pregleda i bez prijave.}
+    \label{fig:skica-kupac-prijava-registracija}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_pretraga_vozila.png}
+    \caption{Pretraga vozila. Kupac zadaje period i filtere, a za svako dostupno vozilo vidi cenu po danu i ukupnu cenu.}
+    \label{fig:skica-kupac-pretraga-vozila}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_rezervacija.png}
+    \caption{Detalji vozila i rezervacija. Pre potvrde kupac vidi vozilo, period i ukupnu cenu. Plaćanje je pri preuzimanju.}
+    \label{fig:skica-kupac-rezervacija}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_moje_rezervacije.png}
+    \caption{Moje rezervacije. Izmena i otkazivanje ponuđeni su samo za rezervacije koje još nisu počele.}
+    \label{fig:skica-kupac-moje-rezervacije}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/kupac_profil.png}
+    \caption{Moj profil. Ime, prezime i datum rođenja su zaključani, jer ih menja samo zaposleni.}
+    \label{fig:skica-kupac-profil}
+\end{figure}
+
+\subsection{Ekrani: zaposleni}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_izdavanje_vozila.png}
+    \caption{Izdavanje vozila. Ceo postupak na šalteru je na jednom ekranu: kupac, rezervacija, naplata, ugovor i zapisnik.}
+    \label{fig:skica-poslovnica-izdavanje-vozila}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_vracanje_vozila.png}
+    \caption{Vraćanje vozila. Stanje pri vraćanju upoređuje se sa stanjem pri preuzimanju, a dodatni troškovi se obračunavaju pored njega.}
+    \label{fig:skica-poslovnica-vracanje-vozila}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_vozila.png}
+    \caption{Upravljanje vozilima. Lista vozila je levo, a podaci izabranog vozila i akcije nad njim desno.}
+    \label{fig:skica-poslovnica-vozila}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/poslovnica_korisnici.png}
+    \caption{Upravljanje korisnicima. Zaposleni traži korisnika, menja mu podatke, deaktivira nalog ili otvara novi.}
+    \label{fig:skica-poslovnica-korisnici}
+\end{figure}
+
+\subsection{Ekrani: mehaničar}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dijagrami/skice interfejsa/radionica_nalog_za_popravku.png}
+    \caption{Nalozi za popravku. Mehaničar preuzima nalog, unosi dijagnozu i procenu, šalje ih na odobrenje i na kraju evidentira izvedene radove.}
+    \label{fig:skica-radionica-nalog-za-popravku}
+\end{figure}
 
 \end{document}
