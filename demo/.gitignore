@@ -1,0 +1,4 @@
+klijent/node_modules/
+server/target/
+# pravi ga "npm run build"
+server/src/main/resources/static/
